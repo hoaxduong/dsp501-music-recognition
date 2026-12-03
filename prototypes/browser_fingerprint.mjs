@@ -88,16 +88,20 @@ function spectralPeaks({ values, frames, maximum }) {
   return peaks;
 }
 
-async function digest(a, b, delay) {
+async function digest(a, b, delay, hashBytes) {
   const bytes = new DataView(new ArrayBuffer(6));
   bytes.setUint16(0, a, true);
   bytes.setUint16(2, b, true);
   bytes.setUint16(4, delay, true);
-  const hash = await globalThis.crypto.subtle.digest("SHA-256", bytes);
-  return Array.from(new Uint8Array(hash, 0, 8), x => x.toString(16).padStart(2, "0")).join("");
+  const hash = new Uint8Array(await hashBytes(new Uint8Array(bytes.buffer)));
+  return Array.from(hash.subarray(0, 8), x => x.toString(16).padStart(2, "0")).join("");
 }
 
-export async function fingerprintQuery(wave, onTrace) {
+export async function fingerprintQuery(
+  wave,
+  onTrace,
+  hashBytes = bytes => globalThis.crypto.subtle.digest("SHA-256", bytes)
+) {
   if (wave.length < SR || wave.length > SR * MAX_SECONDS) {
     throw new Error("Choose a clip at least one second long.");
   }
@@ -119,7 +123,7 @@ export async function fingerprintQuery(wave, onTrace) {
       // Python rounds half-integers to the nearest even integer.
       const dt = delay % 4 === 1 ? Math.floor(delay / 2) : Math.round(delay / 2);
       const key = (a * 512 + b) * 32 + dt;
-      if (!hashes.has(key)) hashes.set(key, digest(a, b, dt));
+      if (!hashes.has(key)) hashes.set(key, digest(a, b, dt, hashBytes));
       firstPair ??= [peaks[i], peaks[j]];
       pairs.push([hashes.get(key), frame]);
       if (pairs.length > 16000) throw new Error("Try a shorter clip.");
@@ -135,7 +139,7 @@ export async function fingerprintQuery(wave, onTrace) {
   return query;
 }
 
-async function decodeLocally(blob) {
+export async function decodeLocally(blob) {
   const context = new OfflineAudioContext(1, 1, SR);
   const audio = await context.decodeAudioData(await blob.arrayBuffer());
   const wave = new Float32Array(Math.min(audio.length, SR * MAX_SECONDS));

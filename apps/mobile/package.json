@@ -1,0 +1,40 @@
+{
+  "name": "mobile",
+  "version": "1.0.0",
+  "main": "index.js",
+  "dependencies": {
+    "@expo/ui": "~58.0.30",
+    "@noble/hashes": "^2.4.0",
+    "expo": "~58.1.0",
+    "expo-asset": "~58.0.21",
+    "expo-audio": "~58.0.12",
+    "expo-document-picker": "~58.0.5",
+    "expo-file-system": "~58.0.15",
+    "expo-status-bar": "~58.0.5",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-webview": "14.0.1"
+  },
+  "scripts": {
+    "prepare:assets": "node scripts/build-assets.mjs",
+    "prestart": "npm run prepare:assets",
+    "start": "expo start",
+    "preandroid": "npm run prepare:assets",
+    "android": "expo start --android",
+    "preios": "npm run prepare:assets",
+    "ios": "expo start --ios",
+    "preexport": "npm run prepare:assets",
+    "export": "expo export --platform android --platform ios",
+    "lint": "expo lint",
+    "typecheck": "tsc --noEmit"
+  },
+  "private": true,
+  "devDependencies": {
+    "@types/react": "~19.3.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.5",
+    "eslint-config-expo": "~58.0.4",
+    "typescript": "~6.0.3"
+  }
+}

@@ -4,6 +4,7 @@ A DSP501 project that matches short excerpts to indexed recordings using
 spectral peak pairs and time-offset voting.
 
 - [Open the Streamlit app](https://music-recognition.streamlit.app/)
+- [Run the Python desktop or Android/iOS app](apps/README.md)
 - [Read or run the experiment notebook](notebooks/music-recording-identification.ipynb)
 - [Inspect the aggregate holdout counts](results/holdout_metrics.csv)
 
@@ -48,6 +49,8 @@ the scope of those results.
 | [Notebook](notebooks/music-recording-identification.ipynb) | DSP method, experiment, results, and local replay |
 | [Results](results/holdout_metrics.csv) | Fixed-rule counts by noise condition |
 | [App entry point](prototypes/streamlit_app.py) | Streamlit UI and server-side matching |
+| [Desktop client](apps/desktop/main.py) | Tkinter app with on-device matching |
+| [Mobile client](apps/mobile) | Android and iOS app with on-device matching |
 | [Browser DSP](prototypes/browser_fingerprint.mjs) | Local audio decoding, fingerprints, and signal plots |
 | [Reference index](prototypes/fingerprint_assets/loudio-index.npz) | Peak-pair digests, frame offsets, and display titles |
 

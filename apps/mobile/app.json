@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "name": "Music Recognition",
+    "slug": "dsp501-music-recognition",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "org.dsp501.musicrecognition"
+    },
+    "android": {
+      "package": "org.dsp501.musicrecognition"
+    },
+    "plugins": [
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Allow Music Recognition to record a short clip for on-device identification.",
+          "enableBackgroundPlayback": false,
+          "enableBackgroundRecording": false
+        }
+      ],
+      "expo-asset"
+    ]
+  }
+}
