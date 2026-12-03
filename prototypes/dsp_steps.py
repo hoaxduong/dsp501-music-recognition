@@ -129,7 +129,7 @@ def show_offsets(trace, leading):
     with PLOT_LOCK:
         fig = Figure(figsize=(8.2, 3), layout="constrained")
         ax = fig.subplots()
-        ax.vlines(shifts * HOP / SR, 0, votes, color=ACCENT, lw=1)
+        ax.vlines(shifts * HOP / SR, 0, votes, color=ACCENT, lw=1, label="Votes at each offset")
         ax.axvline(center, color=HIGHLIGHT, linestyle="--", label=f"Winning offset ({center:g} s)")
         ax.set(
             title=leading["title"],
@@ -140,7 +140,7 @@ def show_offsets(trace, leading):
         ax.legend(loc="upper right", fontsize=8)
         st.pyplot(fig, width="stretch")
     st.caption(
-        "The table score sums the votes at the red line and its two neighboring bins (±20 ms)."
+        "The leading score adds the votes at the dashed line and its two neighboring bins (±20 ms)."
     )
 
 

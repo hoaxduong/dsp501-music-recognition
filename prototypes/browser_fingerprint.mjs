@@ -246,17 +246,25 @@ function drawDspSteps(root, wave, { spectrum, peaks, firstPair, pairCount }) {
     map.stroke();
   }
 
-  root.querySelector('[data-axis="wave"]').textContent =
-    `0–${(wave.length / SR).toFixed(2)} s · Amplitude from −1 to 1`;
-  const lastFrame = (spectrum.frames - 1) * HOP / SR;
-  root.querySelector('[data-axis="stft"]').textContent =
-    `0–${lastFrame.toFixed(2)} s (frame starts) · 0–3.5 kHz · −60 to 0 dB`;
-  const peakSummary = `${peaks.length.toLocaleString()} peaks · ${pairCount.toLocaleString()} pairs`;
-  root.querySelector('[data-axis="peaks"]').textContent =
-    firstPair ? `${peakSummary} · White line shows one pair` : peakSummary;
+  const scaleEnds = {
+    clip: wave.length / SR,
+    window: (FRAME - 1) * 1000 / SR,
+    frequency: PLOT_LAST_BIN * SR / (1000 * FRAME),
+    frames: (spectrum.frames - 1) * HOP / SR,
+  };
+  for (const ticks of root.querySelectorAll("[data-scale]")) {
+    const scale = ticks.dataset.scale;
+    const end = scaleEnds[scale];
+    const digits = scale === "window" ? 1 : 2;
+    const values = ticks.classList.contains("plot-y-ticks") ? [end, end / 2, 0] : [0, end / 2, end];
+    values.forEach((value, i) => { ticks.children[i].textContent = Number(value.toFixed(digits)); });
+  }
+  root.querySelector(".plot-peak-count").textContent =
+    `${peaks.length.toLocaleString()} peaks · ${pairCount.toLocaleString()} pairs`;
+  root.querySelector(".plot-example-pair").hidden = !firstPair;
 
   root.querySelector(".dsp-empty").hidden = true;
-  root.querySelectorAll("[data-plot], [data-axis]").forEach(node => { node.hidden = false; });
+  root.querySelectorAll(".dsp-plot").forEach(figure => { figure.hidden = false; });
 }
 
 export default function ({ parentElement: root, setTriggerValue }) {

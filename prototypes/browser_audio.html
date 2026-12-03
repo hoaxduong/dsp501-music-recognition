@@ -42,29 +42,77 @@
     <details name="query-processing">
       <summary>1. Sampling and waveform</summary>
       <p>Mix to mono and resample to 12 kHz.</p>
-      <canvas data-plot="wave" width="640" height="155" role="img" aria-label="Audio waveform" hidden></canvas>
-      <p class="plot-axis" data-axis="wave" hidden></p>
+      <figure class="dsp-plot amplitude-plot" hidden>
+        <div class="plot-y-label">Amplitude</div>
+        <div class="plot-y-ticks"><span>1</span><span>0</span><span>−1</span></div>
+        <canvas data-plot="wave" width="640" height="155" role="img" aria-label="Audio waveform"></canvas>
+        <div class="plot-x-ticks" data-scale="clip"><span>0</span><span></span><span></span></div>
+        <div class="plot-x-label">Time within clip (s)</div>
+      </figure>
     </details>
     <details name="query-processing">
       <summary>2. Hann window and DFT</summary>
       <p>Taper a 1,024-sample frame, then compute its DFT using an FFT.</p>
-      <canvas data-plot="window" width="640" height="130" role="img"
-        aria-label="Selected frame before and after applying the Hann window" hidden></canvas>
-      <p class="plot-axis" data-axis="window" hidden>0–85 ms · Raw in gray, windowed in teal</p>
-      <canvas data-plot="fft" width="640" height="130" role="img" aria-label="Magnitude spectrum" hidden></canvas>
-      <p class="plot-axis" data-axis="fft" hidden>0–3.5 kHz · Relative magnitude from −60 to 0 dB</p>
+      <figure class="dsp-plot amplitude-plot" hidden>
+        <div class="plot-y-label">Normalized amplitude</div>
+        <div class="plot-y-ticks"><span>1</span><span>0</span><span>−1</span></div>
+        <canvas data-plot="window" width="640" height="130" role="img"
+          aria-label="Selected frame before and after applying the Hann window"></canvas>
+        <div class="plot-x-ticks" data-scale="window"><span>0</span><span></span><span></span></div>
+        <div class="plot-x-label">Time within frame (ms)</div>
+        <figcaption class="plot-caption">
+          <ul class="plot-legend" aria-label="Hann window legend">
+            <li><span class="plot-key key-raw" aria-hidden="true"></span>Original frame</li>
+            <li><span class="plot-key key-windowed" aria-hidden="true"></span>After Hann window</li>
+          </ul>
+        </figcaption>
+      </figure>
+      <figure class="dsp-plot" hidden>
+        <div class="plot-y-label">Relative magnitude (dB)</div>
+        <div class="plot-y-ticks"><span>0</span><span>−30</span><span>−60</span></div>
+        <canvas data-plot="fft" width="640" height="130" role="img" aria-label="Magnitude spectrum"></canvas>
+        <div class="plot-x-ticks" data-scale="frequency"><span>0</span><span></span><span></span></div>
+        <div class="plot-x-label">Frequency (kHz)</div>
+      </figure>
     </details>
     <details name="query-processing">
       <summary>3. STFT spectrogram</summary>
       <p>Advance by 240 samples (20 ms) and track how energy changes across frequency.</p>
-      <canvas data-plot="stft" width="640" height="200" role="img" aria-label="Audio spectrogram" hidden></canvas>
-      <p class="plot-axis" data-axis="stft" hidden></p>
+      <figure class="dsp-plot" hidden>
+        <div class="plot-y-label">Frequency (kHz)</div>
+        <div class="plot-y-ticks" data-scale="frequency"><span></span><span></span><span>0</span></div>
+        <canvas data-plot="stft" width="640" height="200" role="img" aria-label="Audio spectrogram"></canvas>
+        <div class="plot-x-ticks" data-scale="frames"><span>0</span><span></span><span></span></div>
+        <div class="plot-x-label">Frame start time (s)</div>
+        <figcaption class="plot-caption">
+          <div class="plot-color-scale">
+            <span>Relative magnitude (dB)</span>
+            <span class="plot-color-range">−60 <span class="plot-gradient" aria-hidden="true"></span> 0</span>
+          </div>
+        </figcaption>
+      </figure>
     </details>
     <details name="query-processing">
       <summary>4. Spectral peaks and fingerprint pairs</summary>
       <p>Pair local spectral peaks between 120 Hz and 3.5 kHz. Each key encodes two frequencies and their time separation.</p>
-      <canvas data-plot="peaks" width="640" height="200" role="img" aria-label="Spectral peaks and example pair" hidden></canvas>
-      <p class="plot-axis" data-axis="peaks" hidden></p>
+      <figure class="dsp-plot" hidden>
+        <div class="plot-y-label">Frequency (kHz)</div>
+        <div class="plot-y-ticks" data-scale="frequency"><span></span><span></span><span>0</span></div>
+        <canvas data-plot="peaks" width="640" height="200" role="img" aria-label="Spectrogram with spectral peaks"></canvas>
+        <div class="plot-x-ticks" data-scale="frames"><span>0</span><span></span><span></span></div>
+        <div class="plot-x-label">Frame start time (s)</div>
+        <figcaption class="plot-caption">
+          <div class="plot-color-scale">
+            <span>Relative magnitude (dB)</span>
+            <span class="plot-color-range">−60 <span class="plot-gradient" aria-hidden="true"></span> 0</span>
+          </div>
+          <ul class="plot-legend" aria-label="Spectral peaks legend">
+            <li><span class="plot-key key-peak" aria-hidden="true"></span>Spectral peak</li>
+            <li class="plot-example-pair" hidden><span class="plot-key key-pair" aria-hidden="true"></span>Example peak pair</li>
+          </ul>
+          <p class="plot-peak-count"></p>
+        </figcaption>
+      </figure>
     </details>
   </section>
 </div>
